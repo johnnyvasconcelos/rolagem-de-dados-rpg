@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- gerador de dados para rpg -->
+    <section>
+      <h2>Rolagem de Dados para RPG</h2>
+      <p>
+        Bem-vindos ao meu novo gerador para rolagem de dados para RPG. Dados de
+        2 lados até 100 lados, com histórico, bônus e quantidade. Ideal para
+        D&D, Cthulhu, Mighty Blade entre outros sistemas. Caso não esteja
+        familiarizado, basta escolher o tipo de dado, definir a quantidade,
+        adicionar um bônus se quiser e clicar em rolar para ver o resultado na
+        hora!
+      </p>
+      <div class="sistema">
+        <div class="select-area">
+          <label for="quantidade">Selecione uma quantidade:</label>
+          <select name="quantidade" id="quantidade" class="quantidade">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+          </select>
+        </div>
+        <div class="select-area">
+          <label for="bonus">Bônus</label>
+          <input
+            type="number"
+            name="bonus"
+            id="bonus"
+            value="0"
+            class="bonus"
+          />
+        </div>
+        <div class="rolagem"><span>0</span></div>
+        <div class="dados">
+          <div class="dado d2">
+            <span class="valor">2</span>
+            <img
+              src="./d2.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d2."
+            />
+          </div>
+          <div class="dado d4">
+            <span class="valor">4</span>
+            <img
+              src="./d4.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d4."
+            />
+          </div>
+          <div class="dado d6 active">
+            <span class="valor">6</span>
+            <img
+              src="./d6.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d6."
+            />
+          </div>
+          <div class="dado d8">
+            <span class="valor">8</span>
+            <img
+              src="./d8.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d8."
+            />
+          </div>
+          <div class="dado d10">
+            <span class="valor">10</span>
+            <img
+              src="./d10.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d10."
+            />
+          </div>
+          <div class="dado d12">
+            <span class="valor">12</span>
+            <img
+              src="./d12.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d12."
+            />
+          </div>
+          <div class="dado d20">
+            <span class="valor">20</span>
+            <img
+              src="./d20.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d20."
+            />
+          </div>
+          <div class="dado d100">
+            <span class="valor">100</span>
+            <img
+              src="./d100.webp"
+              alt="sistema de rolagem de dados para rpg de mesa. d100."
+            />
+          </div>
+        </div>
+        <div id="historico" class="historico"></div>
+        <div class="rolar">Rolar!</div>
+      </div>
+    </section>
+    <style>
+      section {
+        padding: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .sistema {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .select-area {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .rolagem {
+        border: 1px solid #cecece;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 400px;
+        height: 120px;
+        overflow-x: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(40px, 10vw, 100px);
+      }
+      .dados {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .dado {
+        position: relative;
+        flex: 0 0 auto;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .dado:hover {
+        transform: scale(1.1);
+      }
+      .dado img {
+        width: 100%;
+        max-width: 50px;
+      }
+      .dado.active {
+        border: 2px solid #d10927;
+        background-color: #cecece;
+        border-radius: 5px;
+      }
+      .dado .valor {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -57%);
+        z-index: 10;
+        font-size: 18px;
+        color: #0f0f0f;
+        text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+        font-weight: bold;
+      }
+      .historico {
+        width: 100%;
+        min-height: 40px;
+        max-height: 120px;
+        border: 1px solid #cecece;
+        font-size: 14px;
+        padding: 10px;
+        overflow-y: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        box-sizing: border-box;
+      }
+      .rolar {
+        border: 1px solid #cecece;
+        color: black;
+        background: white;
+        padding: 12px;
+        border-radius: 5px;
+        text-align: center;
+        max-width: 120px;
+        margin: 0 auto;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 16px;
+        transition: 0.2s;
+      }
+      .rolar:hover {
+        background-color: #2f2f2f;
+        color: white;
+      }
+      @media (max-width: 600px) {
+        .rolagem {
+          height: 90px;
+        }
+        .dado img {
+          max-width: 40px;
+        }
+        .dado .valor {
+          font-size: 14px;
+        }
+        .rolar {
+          width: 100%;
+          max-width: none;
+        }
+      }
+      @media (min-width: 601px) and (max-width: 900px) {
+        .rolagem {
+          height: 100px;
+        }
+
+        .dado img {
+          max-width: 45px;
+        }
+      }
+    </style>
+    <script>
+      const rolar = document.querySelector(".rolar");
+      const rolagem = document.querySelector(".rolagem");
+      const dados = document.querySelector(".dados");
+      const dado = dados.querySelectorAll(".dado");
+      const historico = document.querySelector(".historico");
+      for (let i = 0; i < dado.length; i++) {
+        dado[i].addEventListener("click", () => {
+          for (let d = 0; d < dado.length; d++) {
+            dado[d].classList.remove("active");
+          }
+          dado[i].classList.add("active");
+        });
+      }
+      rolar.addEventListener("click", () => {
+        const quantidade = Number(document.querySelector(".quantidade").value);
+        const dadoAtivo = dados.querySelector(".dado.active");
+        const valorDado = Number(dadoAtivo.querySelector(".valor").innerText);
+        const nomeDado = dadoAtivo.classList[1].toUpperCase();
+        const bonus = Number(document.querySelector(".bonus").value);
+        let resultadosIndividuais = [];
+        let somaDados = 0;
+        for (let i = 0; i < quantidade; i++) {
+          const result = Math.floor(Math.random() * valorDado) + 1;
+          resultadosIndividuais.push(result);
+          somaDados += result;
+        }
+        resultadosIndividuais.sort((a, b) => b - a);
+        const total = somaDados + bonus;
+        const listaDados = resultadosIndividuais
+          .map((r) => `${r}(1${nomeDado})`)
+          .join(" ");
+        const textoBonus = bonus > 0 ? ` + ${bonus}` : "";
+        const span = document.createElement("span");
+        span.style.marginRight = "15px";
+        span.style.display = "inline-block";
+        span.innerHTML = `${listaDados}${textoBonus} = <b style="color: red;">${total}</b>`;
+
+        historico.prepend(span);
+        rolagem.innerText = total;
+      });
+    </script>
+    <!-- / gerador de dados para rpg -->
+  </body>
+</html>
